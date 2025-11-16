@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portafolio de Ronald José López Medina</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', monospace;
+    background: #000;
+    color: #00FFFF;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  
+  .header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.8);
+    border-bottom: 2px solid #00FFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    z-index: 1000;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00FFFF;
+  }
+  .logo svg {
+    margin-right: 10px;
+  }
+  .nav a {
+    margin-left: 20px;
+    color: #00FFFF;
+    text-decoration: none;
+    text-shadow: 0 0 6px #00FFFF;
+    transition: text-shadow 0.3s ease;
+  }
+  .nav a:hover {
+    text-shadow: 0 0 20px #00FFFF;
+  }
+
+  
+  .hero {
+    margin-top: 90px;
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .card-3d {
+    perspective: 1000px;
+    width: 300px;
+    height: 400px;
+    margin-bottom: 20px;
+  }
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00FFFF;
+    border: 2px solid #00FFFF;
+  }
+  .card-3d:hover .card-inner {
+    transform: rotateY(180deg);
+  }
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.9);
+    box-shadow: 0 0 20px #00FFFF;
+  }
+  .card-front img.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #00FFFF;
+    box-shadow: 0 0 15px #00FFFF;
+    margin-bottom: 20px;
+  }
+  .card-front h1.name {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #00FFFF;
+  }
+  .card-front p.title {
+    font-size: 1.2em;
+    text-shadow: 0 0 10px #00FFFF;
+  }
+  .card-back {
+    transform: rotateY(180deg);
+    background: rgba(0,255,255,0.1);
+    color: #003d3d;
+    font-size: 1.3em;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .tagline {
+    font-size: 1.2em;
+    margin-top: 10px;
+    text-shadow: 0 0 10px #00FFFF;
+    font-style: italic;
+  }
+
+  
+  .section {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+  .section h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #00FFFF;
+  }
+  .section p, .section ul {
+    font-size: 1.1em;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto 25px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  ul li {
+    background: rgba(0,255,255,0.12);
+    border: 1.5px solid #00FFFF;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 0 10px #00FFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  ul li:hover {
+    background: #00FFFF;
+    color: #000;
+    box-shadow: 0 0 25px #00FFFF;
+  }
+
+  
+  ul li img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  
+  .projects-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+  }
+  .project-card {
+    background: rgba(0,255,255,0.1);
+    border-radius: 15px;
+    border: 2px solid #00FFFF;
+    width: 300px;
+    padding: 15px;
+    box-shadow: 0 0 15px #00FFFF;
+    transition: box-shadow 0.3s, transform 0.3s;
+    cursor: pointer;
+    text-align: left;
+  }
+  .project-card:hover {
+    box-shadow: 0 0 35px #00FFFF;
+    transform: translateY(-8px);
+  }
+  .project-card img.project-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 12px #00FFFF;
+  }
+  .project-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px #00FFFF;
+  }
+  .project-card p {
+    font-size: 1em;
+    color: #00f0f0;
+  }
+
+  
+  .entries {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .entry {
+    background: rgba(0,255,255,0.1);
+    border: 2px solid #00FFFF;
+    border-radius: 15px;
+    padding: 15px 20px;
+    box-shadow: 0 0 15px #00FFFF;
+    cursor: pointer;
+    transition: box-shadow 0.3s, transform 0.3s;
+    text-align: left;
+  }
+  .entry:hover {
+    box-shadow: 0 0 40px #00FFFF;
+    transform: translateY(-6px);
+  }
+  .entry h3 {
+    font-size: 1.4em;
+    margin-bottom: 6px;
+    text-shadow: 0 0 15px #00FFFF;
+  }
+  .entry .date {
+    font-size: 0.9em;
+    color: #00FFFF;
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .entry p {
+    color: #00f0f0;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .entry a {
+    color: #00FFFF;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  
+  .electric-lines {
+    position: fixed;
+    top:0; left:0; width: 100vw; height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .electric-line {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00FFFF, transparent);
+    opacity: 0.7;
+    animation: electricMove 2s linear infinite;
+  }
+  @keyframes electricMove {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100vw);
+    }
+  }
+
+  
+  @media (max-width: 768px) {
+    .header {
+      padding: 15px 15px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .logo {
+      font-size: 1.2em;
+    }
+    .nav {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav a {
+      margin-left: 0;
+      font-size: 0.9em;
+    }
+    .hero {
+      margin-top: 120px;
+      height: 60vh;
+    }
+    .card-3d {
+      width: 250px;
+      height: 350px;
+    }
+    .card-front img.profile-photo {
+      width: 120px;
+      height: 120px;
+    }
+    .card-front h1.name {
+      font-size: 1.5em;
+    }
+    .card-front p.title {
+      font-size: 1em;
+    }
+    .tagline {
+      font-size: 1em;
+    }
+    .section {
+      margin: 60px auto;
+      padding: 0 15px;
+    }
+    .section h2 {
+      font-size: 1.8em;
+    }
+    .section p, .section ul {
+      font-size: 1em;
+    }
+    ul {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    ul li {
+      padding: 8px 15px;
+      font-size: 0.9em;
+    }
+    ul li img {
+      width: 20px;
+      height: 20px;
+    }
+    .projects-grid {
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .project-card {
+      width: 90%;
+      max-width: 300px;
+    }
+    .entries {
+      max-width: 90%;
+    }
+    .entry {
+      padding: 12px 15px;
+    }
+    .entry h3 {
+      font-size: 1.2em;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo" aria-label="Logo y nombre">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2L3 7V17L12 22L21 17V7L12 2Z" stroke="#00FFFF" stroke-width="2"/>
+      <path d="M12 8L8 10V14L12 16L16 14V10L12 8Z" stroke="#00FFFF" stroke-width="2"/>
+    </svg>
+    Ronald JL
+  </div>
+  <nav aria-label="Menú principal" class="nav">
+    <a href="#about">Sobre Mí</a>
+    <a href="#skills">Habilidades</a>
+    <a href="#projects">Proyectos</a>
+    <a href="#entries">Entradas</a>
+    <a href="#contact">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Presentación principal">
+  <div class="card-3d">
+    <div class="card-inner">
+      <div class="card-front">
+         <img class="profile-photo" src="RONALD.png" alt="Foto profesional de Ronald José López Medina">
+        <h1 class="name">Ronald José López Medina</h1>
+        <p class="title">Analista de Ciberseguridad</p>
+      </div>
+      <div class="card-back">
+        <p>“Protegiendo el mundo digital con pasión, ética y aprendizaje constante.”</p>
+      </div>
+    </div>
+  </div>
+  <p class="tagline">Explorando la ciberseguridad con actitud y conocimientos frescos</p>
+</section>
+
+<section id="about" class="section" aria-label="Sección Sobre Mí">
+  <h2>Sobre Mí</h2>
+  <p>Soy Ronald José López Medina, apasionado por la ciberseguridad, comprometido con la protección de infraestructuras digitales y la innovación tecnológica. Mi satisfacción es convertir problemas complejos en soluciones simples y seguras.</p>
+</section>
+
+<section id="skills" class="section" aria-label="Sección Habilidades">
+  <h2>Habilidades</h2>
+  <ul>
+    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Logo Python" /> Análisis de Vulnerabilidades</li>
+    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="Logo JavaScript" /> Ethical Hacking</li>
+    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Logo Linux" /> Seguridad en Redes</li>
+    <li><img src="https://cdn-icons-png.flaticon.com/512/2913/2913465.png" alt="Icono Seguridad" /> Programación en Python y JavaScript</li>
+    <li><img src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png" alt="Icono Hacking" /> Certificaciones: CompTIA Security+ en progreso</li>
+  </ul>
+</section>
+
+<section id="projects" class="section" aria-label="Sección Proyectos destacados">
+  <h2>Proyectos</h2>
+  <div class="projects-grid">
+    <div class="project-card" tabindex="0" aria-label="Proyecto Simulador de ataques cibernéticos">
+      <img class="project-img" src="Simulador de ataques cibernéticos.png" alt="Código en pantalla" />
+      <h3>Simulador de Ataques Cibernéticos</h3>
+      <p>Proyecto en Python que simula ataques comunes para educar sobre ciberseguridad.</p>
+    </div>
+    <div class="project-card" tabindex="0" aria-label="Proyecto Análisis de logs de seguridad">
+      <img class="project-img" src="Análisis de Logs de Seguridad.png" alt="Pantalla con logs y gráficos" />
+      <h3>Análisis de Logs de Seguridad</h3>
+      <p>Herramienta para monitorear y analizar logs en tiempo real usando JavaScript.</p>
+    </div>
+  </div>
+</section>
+
+<section id="entries" class="section" aria-label="Sección Entradas del blog">
+  <h2>Entradas</h2>
+  <div class="entries">
+    <article tabindex="0" class="entry" aria-label="Entrada La importancia de la ciberseguridad">
+      <h3>La Importancia de la Ciberseguridad en la Era Digital</h3>
+      <p class="date">Publicado el 25 de octubre de 2025</p>
+      <p>Exploro cómo las amenazas están evolucionando y la importancia de estar preparados. Incluye consejos prácticos para principiantes.</p>
+      <a href="#">Leer más</a>
+    </article>
+    <article tabindex="0" class="entry" aria-label="Entrada Ethical Hacking: Herramientas esenciales">
+      <h3>Ethical Hacking: Herramientas Esenciales</h3>
+      <p class="date">Publicado el 25 de septiembre de 2025</p>
+      <p>Lista de herramientas clave para ethical hacking: Kali Linux, Wireshark y más, para quienes quieren iniciar en la ciberseguridad.</p>
+      <a href="#">Leer más</a>
+    </article>
+    <article tabindex="0" class="entry" aria-label="Entrada Mi experiencia en un simulacro de ciberataque">
+      <h3>Mi Experiencia en un Simulacro de Ciberataque</h3>
+      <p class="date">Publicado el 20 de agosto de 2025</p>
+      <p>Compartiendo aprendizajes y prácticas clave defendiendo sistemas durante un simulacro de ciberataques.</p>
+      <a href="#">Leer más</a>
+    </article>
+  </div>
+</section>
+
+<section id="contact" class="section" aria-label="Sección de contacto">
+  <h2>Contacto</h2>
+  <p><strong>Email:</strong> lopezmedinaronaldjose@gmail.com</p>
+  <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ronald-lopez-439152318/" target="_blank" rel="noopener">https://www.linkedin.com/in/ronald-lopez-439152318/</a></p>
+  <p><strong>GitHub:</strong> <a href="https://github.com/ronaldjlopez" target="_blank" rel="noopener">github.com/ronaldjlopez</a></p>
+</section>

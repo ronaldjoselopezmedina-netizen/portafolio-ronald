@@ -1,0 +1,181 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', monospace; 
+    background: #000; 
+    color: #00FFFF; 
+    overflow-x: hidden;
+    position: relative;
+}
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 2px solid #00FFFF;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00FFFF;
+}
+
+.logo svg {
+    margin-right: 10px;
+}
+
+.nav a {
+    margin: 0 15px;
+    color: #00FFFF;
+    text-decoration: none;
+    text-shadow: 0 0 5px #00FFFF;
+    transition: text-shadow 0.3s;
+}
+
+.nav a:hover {
+    text-shadow: 0 0 15px #00FFFF;
+}
+
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    padding-top: 100px; 
+}
+
+.tagline {
+    font-size: 1.2em;
+    margin-top: 20px;
+    text-shadow: 0 0 10px #00FFFF;
+}
+
+
+.card-3d {
+    perspective: 1000px;
+    width: 300px;
+    height: 400px;
+    margin-bottom: 20px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card-3d:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00FFFF;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #00FFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-front {
+    transform: rotateY(0deg);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: rgba(0, 255, 255, 0.1);
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #00FFFF;
+    box-shadow: 0 0 15px #00FFFF;
+    margin-bottom: 20px;
+}
+
+.name {
+    font-size: 1.8em;
+    margin: 10px 0;
+    text-shadow: 0 0 15px #00FFFF;
+}
+
+.title {
+    font-size: 1.2em;
+    text-shadow: 0 0 10px #00FFFF;
+}
+
+
+.section {
+    padding: 80px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #00FFFF;
+}
+
+.section p, .section ul {
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+.project {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(0, 255, 255, 0.1);
+    border-radius: 10px;
+    border: 1px solid #00FFFF;
+}
+
+
+.electric-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.electric-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, #00FFFF, transparent);
+    height: 2px;
+    opacity: 0.7;
+    animation: electric 2s infinite linear;
+}
+
+@keyframes electric {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100vw); }
+}
